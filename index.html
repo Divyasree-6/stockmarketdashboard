@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>📈 Stock Market</h1>
+            <div class="market-status">
+                <span class="status-dot"></span>
+                <span>Market Open</span>
+            </div>
+            <div class="indices">
+                <div class="index">
+                    <span>S&P 500</span>
+                    <strong id="sp500">4,500.00</strong>
+                    <span class="change positive" id="sp500Change">+0.5%</span>
+                </div>
+                <div class="index">
+                    <span>NASDAQ</span>
+                    <strong id="nasdaq">14,200.00</strong>
+                    <span class="change positive" id="nasdaqChange">+0.8%</span>
+                </div>
+                <div class="index">
+                    <span>DOW</span>
+                    <strong id="dow">35,000.00</strong>
+                    <span class="change negative" id="dowChange">-0.2%</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="watchlist-panel">
+                    <div class="panel-header">
+                        <h3>My Watchlist</h3>
+                        <button onclick="addToWatchlist()">+ Add</button>
+                    </div>
+                    <div class="watchlist" id="watchlist"></div>
+                </div>
+
+                <div class="chart-panel">
+                    <div class="panel-header">
+                        <h3 id="selectedStock">AAPL - Apple Inc.</h3>
+                        <div class="timeframe-btns">
+                            <button onclick="changeTimeframe('1D')" class="active">1D</button>
+                            <button onclick="changeTimeframe('1W')">1W</button>
+                            <button onclick="changeTimeframe('1M')">1M</button>
+                            <button onclick="changeTimeframe('1Y')">1Y</button>
+                        </div>
+                    </div>
+                    <div class="stock-price">
+                        <span class="price" id="currentPrice">$175.50</span>
+                        <span class="change positive" id="priceChange">+2.50 (+1.45%)</span>
+                    </div>
+                    <canvas id="mainChart"></canvas>
+                    <div class="chart-stats">
+                        <div class="stat">
+                            <span>Open</span>
+                            <strong id="open">$173.00</strong>
+                        </div>
+                        <div class="stat">
+                            <span>High</span>
+                            <strong id="high">$176.20</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Low</span>
+                            <strong id="low">$172.80</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Volume</span>
+                            <strong id="volume">45.2M</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-panel">
+                    <div class="panel-header">
+                        <h3>Market News</h3>
+                    </div>
+                    <div class="news-list" id="newsList"></div>
+                </div>
+
+                <div class="portfolio-panel">
+                    <div class="panel-header">
+                        <h3>Portfolio</h3>
+                        <button onclick="addPosition()">+ Add Position</button>
+                    </div>
+                    <div class="portfolio-summary">
+                        <div class="summary-item">
+                            <span>Total Value</span>
+                            <strong id="portfolioValue">$50,000</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Today's Change</span>
+                            <strong class="positive" id="portfolioChange">+$500 (+1.0%)</strong>
+                        </div>
+                    </div>
+                    <div class="positions" id="positions"></div>
+                </div>
+
+                <div class="movers-panel">
+                    <div class="panel-header">
+                        <h3>Top Movers</h3>
+                        <select onchange="filterMovers(this.value)">
+                            <option value="gainers">Gainers</option>
+                            <option value="losers">Losers</option>
+                            <option value="active">Most Active</option>
+                        </select>
+                    </div>
+                    <div class="movers-list" id="moversList"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
